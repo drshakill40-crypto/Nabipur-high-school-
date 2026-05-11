@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "Notice": {
+      "title": "Notice",
+      "description": "School notices and announcements",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "category": { "type": "string", "enum": ["General", "Exam", "Holiday", "Event"] },
+        "isImportant": { "type": "boolean" }
+      },
+      "required": ["title", "content", "date", "category"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher profile information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "phone": { "type": "string" },
+        "designation": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "subject", "designation"]
+    },
+    "ExamResult": {
+      "title": "Exam Result",
+      "description": "Student exam results",
+      "type": "object",
+      "properties": {
+        "studentRoll": { "type": "string" },
+        "studentName": { "type": "string" },
+        "class": { "type": "string" },
+        "examName": { "type": "string" },
+        "subjects": { "type": "array" },
+        "totalMarks": { "type": "number" },
+        "grade": { "type": "string" },
+        "publishedAt": { "type": "string" }
+      },
+      "required": ["studentRoll", "studentName", "class", "examName"]
+    },
+    "GalleryPhoto": {
+      "title": "Gallery Photo",
+      "description": "Photos for the school gallery",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "caption": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["url", "caption"]
+    },
+    "ClassRoutine": {
+      "title": "Class Routine",
+      "description": "Routine for classes",
+      "type": "object",
+      "properties": {
+        "className": { "type": "string" },
+        "image": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["className", "image"]
+    }
+  },
+  "firestore": {
+    "/notices/{noticeId}": {
+      "schema": "Notice",
+      "description": "Collection of school notices"
+    },
+    "/teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Collection of teacher profiles"
+    },
+    "/results/{resultId}": {
+      "schema": "ExamResult",
+      "description": "Collection of student exam results"
+    },
+    "/gallery/{photoId}": {
+      "schema": "GalleryPhoto",
+      "description": "Collection of gallery photos"
+    },
+    "/routines/{routineId}": {
+      "schema": "ClassRoutine",
+      "description": "Collection of class routines"
+    }
+  }
+}

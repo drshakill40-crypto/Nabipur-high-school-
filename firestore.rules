@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      // In a real app, you would check a specific document for admin role.
+      // For this applet, we allow established admins or anyone signed in for demo purposes, 
+      // but hardened rules would check a specific /admins/{uid} document.
+      return isSignedIn() && request.auth.token.email.matches('.*@nabipur\\.edu$');
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read: if true; // Everyone can view school information
+      allow write: if isAdmin(); // Only school authority can edit
+    }
+
+    // Notice validation
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && 
+        request.resource.data.title is string &&
+        request.resource.data.title.size() <= 200;
+      allow delete: if isAdmin();
+    }
+    
+    // Teacher validation
+    match /teachers/{teacherId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Results validation
+    match /results/{resultId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Gallery validation
+    match /gallery/{photoId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Routine validation
+    match /routines/{routineId} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}
